@@ -95,13 +95,29 @@ param (
 
         $ModulePath = Get-TestModulePath -ModuleName $ModuleName -Version $Version -BuildTarget $BuildTarget
 
-        $AnalyzerParams = @{
-            Path        = $ModulePath
-            Recurse     = $true
-            ExcludeRule = 'PSUseSingularNouns', 'PSAvoidUsingConvertToSecureStringWithPlainText', 'PSAvoidUsingPlainTextForPassword', 'PSAvoidUsingUsernameAndPasswordParams'
-            Severity    = 'Warning', 'Error'
-        }
-        $AnalyzerResults = @(Invoke-ScriptAnalyzer @AnalyzerParams)
+        $ExcludeRules = 'PSUseSingularNouns', 'PSAvoidUsingConvertToSecureStringWithPlainText', 'PSAvoidUsingPlainTextForPassword', 'PSAvoidUsingUsernameAndPasswordParams'
+
+        # A single recursive call intermittently fails on Windows PowerShell 5.1 with
+        # "Collection was modified; enumeration operation may not execute." so each file is analyzed
+        # on its own, retrying a few times in case the same transient error occurs.
+        $AnalyzerResults = @(
+            foreach ($File in (Get-ChildItem -Path $ModulePath -Include *.ps1, *.psm1, *.psd1 -Recurse -File)) {
+
+                $Attempt = 0
+                while ($true) {
+                    $Attempt++
+                    try {
+                        Invoke-ScriptAnalyzer -Path $File.FullName -ExcludeRule $ExcludeRules -Severity 'Warning', 'Error' -ErrorAction Stop
+                        break
+                    }
+                    catch {
+                        if ($Attempt -ge 3) { throw }
+                        Start-Sleep -Milliseconds 500
+                    }
+                }
+
+            }
+        )
 
     }
 
