@@ -220,14 +220,6 @@ The module has **4** public functions in **3** categories that cover every endpo
 |Measurements|/devices/{id}/{sensor}/{startinterval}/{stopinterval}             |GET   |Get-uRADMonitorDeviceData      |Invoke-DeviceDataExportExample  |
 |Local       |http://{IPAddress}/j                                              |GET   |Get-uRADMonitorLocalData       |Invoke-LocalDataExample         |
 
-### Upgrading from 1.0.x
-
-Version 1.1.0 has no breaking changes:
-
-- The user key environment variable is now `URADMONITOR_USER_KEY`, the older `URADMONITOR_API_KEY` is still accepted when `URADMONITOR_USER_KEY` is not set
-- The base URI parameter is spelled `-BaseURI` like every other Celerium module (PowerShell parameters are not case sensitive, `-BaseUri` keeps working)
-- The documentation is generated with `Microsoft.PowerShell.PlatyPS` & now includes external help (`Get-Help` works offline)
-
 ### Development
 
 The module is built from the files in this repository with the scripts in the [build](https://github.com/Celerium/Celerium.uRADMonitor/tree/main/build) folder. The same steps are run by the GitHub Actions workflows in [.github/workflows](https://github.com/Celerium/Celerium.uRADMonitor/tree/main/.github/workflows) on Windows PowerShell 5.1, PowerShell 7+ on Windows, Linux, & macOS.
