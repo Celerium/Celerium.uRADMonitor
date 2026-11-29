@@ -1,0 +1,2079 @@
+<?xml version="1.0" encoding="utf-8"?>
+<helpItems xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" xmlns:maml="http://schemas.microsoft.com/maml/2004/10" schema="maml" xmlns="http://msh">
+  <command:command>
+    <command:details>
+      <command:name>Add-uRADMonitorAPIKey</command:name>
+      <maml:description>
+        <maml:para>Sets your user ID &amp; user key used to authenticate API calls</maml:para>
+      </maml:description>
+      <command:verb>Add</command:verb>
+      <command:noun>uRADMonitorAPIKey</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Add-uRADMonitorAPIKey cmdlet sets the user ID &amp; user key which are used to
+authenticate API calls made to uRADMonitor
+
+uRADMonitor authenticates a call with the X-User-id &amp; X-User-hash HTTP headers
+Both values are displayed in the API tab of the uRADMonitor dashboard:
+    https://www.uradmonitor.com/dashboard
+
+The user key is stored in memory as a SecureString, treat it like a password</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Add-uRADMonitorAPIKey</maml:name>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>UserId</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>ApiKey</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+      <command:syntaxItem>
+        <maml:name>Add-uRADMonitorAPIKey</maml:name>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>UserId</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>ApiKeySecureString</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">securestring</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Security.SecureString</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue)" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>ApiKey</maml:name>
+        <maml:description>
+          <maml:para>Plain text user key (sent as the X-User-hash header)</maml:para>
+          <maml:para>If not defined the cmdlet will prompt you to enter the user key which
+will be stored as a SecureString</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>ApiKeySecureString</maml:name>
+        <maml:description>
+          <maml:para>Input a SecureString object containing the user key</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Security.SecureString</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Security.SecureString</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>UserId</maml:name>
+        <maml:description>
+          <maml:para>Defines the uRADMonitor user ID (sent as the X-User-id header)</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Add-uRADMonitorAPIKey -UserId 12345
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Prompts to enter in the user key which will be stored as a SecureString</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Add-uRADMonitorAPIKey -UserId 12345 -ApiKey 'a1b2c3d4'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Converts the string to a SecureString and stores it in the global variable</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 3 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+'a1b2c3d4' | Add-uRADMonitorAPIKey -UserId 12345
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The user key is passed in from the pipeline</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 4 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Add-uRADMonitorAPIKey -UserId 12345 -ApiKeySecureString (Read-Host -AsSecureString)
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Stores an existing SecureString object</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Internal/Add-uRADMonitorAPIKey.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Internal/Add-uRADMonitorAPIKey.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Add-uRADMonitorBaseURI</command:name>
+      <maml:description>
+        <maml:para>Sets the base URI for the uRADMonitor API connection</maml:para>
+      </maml:description>
+      <command:verb>Add</command:verb>
+      <command:noun>uRADMonitorBaseURI</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Add-uRADMonitorBaseURI cmdlet sets the base URI which is used
+to construct the full URI for all API calls
+
+The base URI includes the API version, the endpoint paths such as
+/devices are added by each function
+
+By default the main uRADMonitor server is used:
+    https://data.uradmonitor.com/api/v1
+
+A redundant server is available at:
+    https://data2.uradmonitor.com/api/v1</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Add-uRADMonitorBaseURI</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>BaseURI</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue)" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>BaseURI</maml:name>
+        <maml:description>
+          <maml:para>Sets the base URI for the uRADMonitor API connection</maml:para>
+          <maml:para>The base URI must be an absolute https url, a trailing slash is removed
+uRADMonitor requires every call to be encrypted with TLS</maml:para>
+          <maml:para>Default value: https://data.uradmonitor.com/api/v1</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Add-uRADMonitorBaseURI
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The base URI will use https://data.uradmonitor.com/api/v1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Add-uRADMonitorBaseURI -BaseURI 'https://data2.uradmonitor.com/api/v1/'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The base URI will use https://data2.uradmonitor.com/api/v1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 3 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+'https://data.uradmonitor.com/api/v1' | Add-uRADMonitorBaseURI
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The base URI is passed in from the pipeline</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Internal/Add-uRADMonitorBaseURI.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Internal/Add-uRADMonitorBaseURI.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Export-uRADMonitorModuleSettings</command:name>
+      <maml:description>
+        <maml:para>Exports the uRADMonitor BaseURI &amp; API configuration information to file</maml:para>
+      </maml:description>
+      <command:verb>Export</command:verb>
+      <command:noun>uRADMonitorModuleSettings</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Export-uRADMonitorModuleSettings cmdlet exports the uRADMonitor BaseURI, user ID, &amp; user key
+configuration information to file
+
+Making use of PowerShell's System.Security.SecureString type, exporting module settings encrypts your user key
+in a format that can only be unencrypted with the your Windows account as this encryption is tied to your user principal
+This means that you cannot copy your configuration file to another computer or user account and expect it to work
+
+On Linux &amp; macOS the SecureString is NOT encrypted, it is recommended to use the URADMONITOR_BASE_URI,
+URADMONITOR_USER_ID, &amp; URADMONITOR_USER_KEY environment variables or a secret store instead</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Export-uRADMonitorModuleSettings</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>ConfigPath</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>ConfigFile</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>ConfigFile</maml:name>
+        <maml:description>
+          <maml:para>Define the name of the uRADMonitor configuration file</maml:para>
+          <maml:para>By default the configuration file is named:
+    config.psd1</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>ConfigPath</maml:name>
+        <maml:description>
+          <maml:para>Define the location to store the uRADMonitor configuration file</maml:para>
+          <maml:para>By default the configuration file is stored in the following location:
+    $env:USERPROFILE\Celerium.uRADMonitor</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Export-uRADMonitorModuleSettings
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Validates that the BaseURI, user ID, &amp; user key are set then exports their values
+to the current user's uRADMonitor configuration file located at:
+    $env:USERPROFILE\Celerium.uRADMonitor\config.psd1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Export-uRADMonitorModuleSettings -ConfigPath C:\Celerium.uRADMonitor -ConfigFile MyConfig.psd1
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Validates that the BaseURI, user ID, &amp; user key are set then exports their values
+to the current user's uRADMonitor configuration file located at:
+    C:\Celerium.uRADMonitor\MyConfig.psd1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Internal/Export-uRADMonitorModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Internal/Export-uRADMonitorModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-uRADMonitorAPIKey</command:name>
+      <maml:description>
+        <maml:para>Gets the uRADMonitor user key or user ID</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>uRADMonitorAPIKey</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-uRADMonitorAPIKey cmdlet gets the uRADMonitor user key (or user ID)
+from the global variables
+
+By default the user key is returned as a SecureString</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-uRADMonitorAPIKey</maml:name>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>AsPlainText</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>UserId</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>AsPlainText</maml:name>
+        <maml:description>
+          <maml:para>Decrypt and return the user key in plain text</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>UserId</maml:name>
+        <maml:description>
+          <maml:para>Returns the user ID instead of the user key</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-uRADMonitorAPIKey
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Gets the user key and returns it as a SecureString</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-uRADMonitorAPIKey -AsPlainText
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Gets the user key and returns it as plain text</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 3 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-uRADMonitorAPIKey -UserId
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the user ID that is stored with Add-uRADMonitorAPIKey</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Internal/Get-uRADMonitorAPIKey.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Internal/Get-uRADMonitorAPIKey.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-uRADMonitorBaseURI</command:name>
+      <maml:description>
+        <maml:para>Shows the uRADMonitor base URI</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>uRADMonitorBaseURI</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-uRADMonitorBaseURI cmdlet shows the uRADMonitor base URI from
+the global variable</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-uRADMonitorBaseURI</maml:name>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters />
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-uRADMonitorBaseURI
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Shows the uRADMonitor base URI value defined in the global variable</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Internal/Get-uRADMonitorBaseURI.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Internal/Get-uRADMonitorBaseURI.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-uRADMonitorDevice</command:name>
+      <maml:description>
+        <maml:para>Gets the uRADMonitor units of the user</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>uRADMonitorDevice</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-uRADMonitorDevice cmdlet invokes the GET method of the /devices endpoint (devices)
+
+Returns the summary of every uRADMonitor unit the user is either the owner of or has
+global access to, including the location, the status, &amp; the last (last_XX) and average (avg_XX)
+value of every sensor
+
+Fetching only this list &amp; using the last_XX values is the recommended method to get data
+as it uses the least amount of uRADMonitor server resources
+
+The unix timestamps timefirst &amp; timelast are also returned as the UTC dates
+TimeFirstUtc &amp; TimeLastUtc, use -Raw to return the response as is</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-uRADMonitorDevice</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="Id" required="false" variableLength="false" globbing="false">
+          <maml:name>DeviceId</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String[]</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Raw</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="0" aliases="Id" required="false" variableLength="false" globbing="false">
+        <maml:name>DeviceId</maml:name>
+        <maml:description>
+          <maml:para>Defines the ID of the units to return, such as 110000A6</maml:para>
+          <maml:para>The filter is applied to the response, wildcards such as 11* are supported
+Multiple IDs can be defined</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String[]</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String[]</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Raw</maml:name>
+        <maml:description>
+          <maml:para>Returns the response of the API as is</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /devices</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-uRADMonitorDevice
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns every uRADMonitor unit of the user</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-uRADMonitorDevice -DeviceId 110000A6
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns only the unit with the ID 110000A6</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 3 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-uRADMonitorDevice | Where-Object { $_.status -eq 1 } | Select-Object id, city, last_temperature
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the online units with their last temperature</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Devices/Get-uRADMonitorDevice.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Devices/Get-uRADMonitorDevice.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-uRADMonitorDeviceData</command:name>
+      <maml:description>
+        <maml:para>Gets the measurements of a uRADMonitor unit</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>uRADMonitorDeviceData</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-uRADMonitorDeviceData cmdlet invokes the GET method of the
+/devices/{id}/{sensor}/{startinterval}/{stopinterval} endpoint
+
+Returns the measurements of one sensor (or every sensor with the special sensor name "all")
+for a period of time.
+The period is defined with either the number of seconds from now
+(StartInterval &amp; StopInterval) or with dates (StartTime &amp; EndTime)
+
+An empty result is returned when the unit has no data for the period
+
+uRADMonitor limits the period to 2 months for a single sensor &amp; to 24 hours for "all" sensors
+Every call counts towards the hourly &amp; daily limits of the uRADMonitor Shield
+
+The unix timestamp time is also returned as the UTC date DateTimeUtc &amp; the DeviceId is added to
+every measurement, use -Raw to return the response as is</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-uRADMonitorDeviceData</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="Id" required="true" variableLength="false" globbing="false">
+          <maml:name>DeviceId</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Sensor</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>StartInterval</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>StopInterval</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Raw</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+      <command:syntaxItem>
+        <maml:name>Get-uRADMonitorDeviceData</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="Id" required="true" variableLength="false" globbing="false">
+          <maml:name>DeviceId</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Sensor</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>StartTime</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">datetime</command:parameterValue>
+          <dev:type>
+            <maml:name>System.DateTime</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>EndTime</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">datetime</command:parameterValue>
+          <dev:type>
+            <maml:name>System.DateTime</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Raw</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="Id" required="true" variableLength="false" globbing="false">
+        <maml:name>DeviceId</maml:name>
+        <maml:description>
+          <maml:para>Defines the ID of the unit, such as 110000A6</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>EndTime</maml:name>
+        <maml:description>
+          <maml:para>Defines the date to get data to, it is converted to the number of seconds from now</maml:para>
+          <maml:para>When not defined the current moment is used</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.DateTime</command:parameterValue>
+        <dev:type>
+          <maml:name>System.DateTime</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Raw</maml:name>
+        <maml:description>
+          <maml:para>Returns the response of the API as is</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Sensor</maml:name>
+        <maml:description>
+          <maml:para>Defines the name of the sensor, such as temperature, humidity, co2, or pm25
+Use Get-uRADMonitorDeviceSensor to list the sensors of a unit</maml:para>
+          <maml:para>The special sensor name "all" returns every sensor of the unit</maml:para>
+          <maml:para>Default value: all</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>StartInterval</maml:name>
+        <maml:description>
+          <maml:para>Defines the number of seconds from now to get data from</maml:para>
+          <maml:para>Example: 3600 returns the data of the last hour</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>StartTime</maml:name>
+        <maml:description>
+          <maml:para>Defines the date to get data from, it is converted to the number of seconds from now</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.DateTime</command:parameterValue>
+        <dev:type>
+          <maml:name>System.DateTime</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>StopInterval</maml:name>
+        <maml:description>
+          <maml:para>Defines the number of seconds from now to get data to, it must be smaller than the StartInterval</maml:para>
+          <maml:para>When not defined the current moment is used</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /devices/{id}/{sensor}/{startinterval}/{stopinterval}</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-uRADMonitorDeviceData -DeviceId 110000A6 -Sensor temperature -StartInterval 3600
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the temperature measurements of the last hour</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-uRADMonitorDeviceData -DeviceId 110000A6 -StartInterval 7200 -StopInterval 3600
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the measurements of every sensor between 2 hours ago &amp; 1 hour ago</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 3 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-uRADMonitorDeviceData -DeviceId 110000A6 -Sensor cpm -StartTime (Get-Date).AddDays(-1)
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the measurements of the last day</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 4 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-uRADMonitorDevice | Get-uRADMonitorDeviceData -Sensor temperature -StartInterval 600
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the temperature measurements of the last 10 minutes of every unit of the user</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Measurements/Get-uRADMonitorDeviceData.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Measurements/Get-uRADMonitorDeviceData.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-uRADMonitorDeviceSensor</command:name>
+      <maml:description>
+        <maml:para>Gets the sensors of a uRADMonitor unit</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>uRADMonitorDeviceSensor</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-uRADMonitorDeviceSensor cmdlet invokes the GET method of the /devices/{id} endpoint (devices/[ID])
+
+Returns the list of sensors that are supported by the unit including the unit of measure,
+the special sensor name "all" can be used with Get-uRADMonitorDeviceData to get every sensor at once</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-uRADMonitorDeviceSensor</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="Id" required="true" variableLength="false" globbing="false">
+          <maml:name>DeviceId</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Raw</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="Id" required="true" variableLength="false" globbing="false">
+        <maml:name>DeviceId</maml:name>
+        <maml:description>
+          <maml:para>Defines the ID of the unit, such as 110000A6</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Raw</maml:name>
+        <maml:description>
+          <maml:para>Returns the response of the API as is</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /devices/{id}</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-uRADMonitorDeviceSensor -DeviceId 110000A6
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the sensors of the unit with the ID 110000A6</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-uRADMonitorDevice | Get-uRADMonitorDeviceSensor
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the sensors of every unit of the user</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Devices/Get-uRADMonitorDeviceSensor.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Devices/Get-uRADMonitorDeviceSensor.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-uRADMonitorLocalData</command:name>
+      <maml:description>
+        <maml:para>Gets the local data of a uRADMonitor unit</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>uRADMonitorLocalData</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-uRADMonitorLocalData cmdlet gets the json data that a uRADMonitor unit serves
+from its own web server on the local network (http://&lt;IPAddress&gt;/j)
+
+The uRADMonitor API &amp; its credentials are not used, no authentication is required
+
+Example of the response of a unit:
+    {"data":{"id":"110000A6","type":"1","detector":"SBM20","cpm":16,"temperature":8.50,"uptime":4240269}}
+
+The properties of data are returned together with the IPAddress that was used, use -Raw
+to return the response of the unit as is</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-uRADMonitorLocalData</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="ComputerName, HostName" required="true" variableLength="false" globbing="false">
+          <maml:name>IPAddress</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String[]</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>TimeoutSec</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Raw</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="ComputerName, HostName" required="true" variableLength="false" globbing="false">
+        <maml:name>IPAddress</maml:name>
+        <maml:description>
+          <maml:para>Defines the IP address (or the host name) of the unit</maml:para>
+          <maml:para>Multiple units can be defined or passed in from the pipeline</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String[]</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String[]</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Raw</maml:name>
+        <maml:description>
+          <maml:para>Returns the response of the unit as is</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>TimeoutSec</maml:name>
+        <maml:description>
+          <maml:para>Defines how many seconds to wait for the unit to respond</maml:para>
+          <maml:para>Default value: 10</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String[]</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET http://&lt;IPAddress&gt;/j</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-uRADMonitorLocalData -IPAddress 172.22.10.50
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the local data of the unit at 172.22.10.50</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+'172.22.10.50', '172.22.10.51' | Get-uRADMonitorLocalData
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the local data of multiple units</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 3 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-uRADMonitorLocalData -IPAddress 172.22.10.50 -Raw
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the response of the unit as is</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Local/Get-uRADMonitorLocalData.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Local/Get-uRADMonitorLocalData.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-uRADMonitorModuleSettings</command:name>
+      <maml:description>
+        <maml:para>Gets the saved uRADMonitor configuration settings</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>uRADMonitorModuleSettings</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-uRADMonitorModuleSettings cmdlet gets the saved uRADMonitor configuration settings
+from the local system
+
+By default the configuration file is stored in the following location:
+    $env:USERPROFILE\Celerium.uRADMonitor</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-uRADMonitorModuleSettings</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>ConfigPath</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>ConfigFile</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>OpenConfigFile</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>ConfigFile</maml:name>
+        <maml:description>
+          <maml:para>Define the name of the uRADMonitor configuration file</maml:para>
+          <maml:para>By default the configuration file is named:
+    config.psd1</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>ConfigPath</maml:name>
+        <maml:description>
+          <maml:para>Define the location of the uRADMonitor configuration file</maml:para>
+          <maml:para>By default the configuration file is stored in the following location:
+    $env:USERPROFILE\Celerium.uRADMonitor</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>OpenConfigFile</maml:name>
+        <maml:description>
+          <maml:para>Opens the uRADMonitor configuration file</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-uRADMonitorModuleSettings
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Gets the contents of the configuration file that was created with the
+Export-uRADMonitorModuleSettings</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The default location of the uRADMonitor configuration file is:
+    $env:USERPROFILE\Celerium.uRADMonitor\config.psd1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-uRADMonitorModuleSettings -ConfigPath C:\Celerium.uRADMonitor -ConfigFile MyConfig.psd1 -OpenConfigFile
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Opens the configuration file from the defined location in the default editor</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The location of the uRADMonitor configuration file in this example is:
+    C:\Celerium.uRADMonitor\MyConfig.psd1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Internal/Get-uRADMonitorModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Internal/Get-uRADMonitorModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Import-uRADMonitorModuleSettings</command:name>
+      <maml:description>
+        <maml:para>Imports the uRADMonitor BaseURI &amp; API configuration information to the current session</maml:para>
+      </maml:description>
+      <command:verb>Import</command:verb>
+      <command:noun>uRADMonitorModuleSettings</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Import-uRADMonitorModuleSettings cmdlet imports the uRADMonitor BaseURI &amp; API configuration
+information stored in the uRADMonitor configuration file to the users current session
+
+By default the configuration file is stored in the following location:
+    $env:USERPROFILE\Celerium.uRADMonitor
+
+The URADMONITOR_BASE_URI, URADMONITOR_USER_ID, &amp; URADMONITOR_USER_KEY environment variables
+are also supported and take precedence over the values stored in the configuration file
+
+The older URADMONITOR_API_KEY environment variable is still accepted when URADMONITOR_USER_KEY is not set
+
+When no base URI is configured the main uRADMonitor server is used:
+    https://data.uradmonitor.com/api/v1</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Import-uRADMonitorModuleSettings</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>ConfigPath</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>ConfigFile</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>ConfigFile</maml:name>
+        <maml:description>
+          <maml:para>Define the name of the uRADMonitor configuration file</maml:para>
+          <maml:para>By default the configuration file is named:
+    config.psd1</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>ConfigPath</maml:name>
+        <maml:description>
+          <maml:para>Define the location of the uRADMonitor configuration file</maml:para>
+          <maml:para>By default the configuration file is stored in the following location:
+    $env:USERPROFILE\Celerium.uRADMonitor</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Import-uRADMonitorModuleSettings
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Validates that the configuration file created with the Export-uRADMonitorModuleSettings cmdlet exists
+then imports the stored data into the current users session</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The default location of the uRADMonitor configuration file is:
+    $env:USERPROFILE\Celerium.uRADMonitor\config.psd1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Import-uRADMonitorModuleSettings -ConfigPath C:\Celerium.uRADMonitor -ConfigFile MyConfig.psd1
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Validates that the configuration file created with the Export-uRADMonitorModuleSettings cmdlet exists
+then imports the stored data into the current users session</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The location of the uRADMonitor configuration file in this example is:
+    C:\Celerium.uRADMonitor\MyConfig.psd1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Internal/Import-uRADMonitorModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Internal/Import-uRADMonitorModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Invoke-uRADMonitorRequest</command:name>
+      <maml:description>
+        <maml:para>Makes an API request to uRADMonitor</maml:para>
+      </maml:description>
+      <command:verb>Invoke</command:verb>
+      <command:noun>uRADMonitorRequest</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Invoke-uRADMonitorRequest cmdlet invokes an API request to the uRADMonitor REST API
+or to the local web server of a uRADMonitor unit
+
+This is an internal function that is used by all public functions
+
+API requests are authenticated with the X-User-id &amp; X-User-hash headers that are built from
+the user ID &amp; user key defined by Add-uRADMonitorAPIKey.
+The headers are never written to the
+verbose output, error messages, or the debug variable
+
+Local requests are sent to the unit with plain http &amp; do not use any authentication
+
+GET requests to the API are read-only &amp; are retried when the server is temporarily unavailable.
+Any other request is a write request and is never retried, local requests are never retried</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Invoke-uRADMonitorRequest</maml:name>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>ResourceURI</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Method</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Data</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">Object</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Object</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>TimeoutSec</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+      <command:syntaxItem>
+        <maml:name>Invoke-uRADMonitorRequest</maml:name>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>LocalUri</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Method</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Data</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">Object</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Object</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>TimeoutSec</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Data</maml:name>
+        <maml:description>
+          <maml:para>Optional object to send as the JSON request body</maml:para>
+          <maml:para>A string is sent as is and must already be JSON, any other object is converted to JSON</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Object</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Object</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>LocalUri</maml:name>
+        <maml:description>
+          <maml:para>Defines the full http uri of a uRADMonitor unit on the local network, such as http://172.22.10.50/j</maml:para>
+          <maml:para>When used the base URI &amp; the API credentials are not used</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Method</maml:name>
+        <maml:description>
+          <maml:para>Defines the type of API method to use</maml:para>
+          <maml:para>Allowed values:
+'GET', 'POST', 'PUT', 'PATCH', 'DELETE'</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>ResourceURI</maml:name>
+        <maml:description>
+          <maml:para>Defines the resource uri (url) path to use when creating the API call</maml:para>
+          <maml:para>The path is appended to the base URI defined by Add-uRADMonitorBaseURI</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>TimeoutSec</maml:name>
+        <maml:description>
+          <maml:para>Defines how many seconds to wait for a response before the request fails</maml:para>
+          <maml:para>Default value: 30</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Invoke-uRADMonitorRequest -ResourceURI '/devices'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the uRADMonitor units of the user that is defined by Add-uRADMonitorAPIKey</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Invoke-uRADMonitorRequest -ResourceURI '/devices/110000A6/temperature/3600'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the temperature measurements of the last hour of the unit with the ID 110000A6</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 3 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Invoke-uRADMonitorRequest -LocalUri 'http://172.22.10.50/j' -TimeoutSec 5
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the local json data of a unit, no credentials are needed</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Internal/Invoke-uRADMonitorRequest.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Internal/Invoke-uRADMonitorRequest.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Remove-uRADMonitorAPIKey</command:name>
+      <maml:description>
+        <maml:para>Removes the user ID &amp; user key from the global variables</maml:para>
+      </maml:description>
+      <command:verb>Remove</command:verb>
+      <command:noun>uRADMonitorAPIKey</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Remove-uRADMonitorAPIKey cmdlet removes the user ID &amp; user key
+from the global variables</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Remove-uRADMonitorAPIKey</maml:name>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>WhatIf</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Confirm</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="Named" aliases="cf" required="false" variableLength="false" globbing="false">
+        <maml:name>Confirm</maml:name>
+        <maml:description>
+          <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="wi" required="false" variableLength="false" globbing="false">
+        <maml:name>WhatIf</maml:name>
+        <maml:description>
+          <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Remove-uRADMonitorAPIKey
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Removes the user ID &amp; user key from the global variables</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Internal/Remove-uRADMonitorAPIKey.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Internal/Remove-uRADMonitorAPIKey.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Remove-uRADMonitorBaseURI</command:name>
+      <maml:description>
+        <maml:para>Removes the uRADMonitor base URI global variable</maml:para>
+      </maml:description>
+      <command:verb>Remove</command:verb>
+      <command:noun>uRADMonitorBaseURI</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Remove-uRADMonitorBaseURI cmdlet removes the uRADMonitor base URI from
+the global variable</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Remove-uRADMonitorBaseURI</maml:name>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>WhatIf</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Confirm</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="Named" aliases="cf" required="false" variableLength="false" globbing="false">
+        <maml:name>Confirm</maml:name>
+        <maml:description>
+          <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="wi" required="false" variableLength="false" globbing="false">
+        <maml:name>WhatIf</maml:name>
+        <maml:description>
+          <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Remove-uRADMonitorBaseURI
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Removes the uRADMonitor base URI value from the global variable</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Internal/Remove-uRADMonitorBaseURI.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Internal/Remove-uRADMonitorBaseURI.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Remove-uRADMonitorModuleSettings</command:name>
+      <maml:description>
+        <maml:para>Removes the stored uRADMonitor configuration folder</maml:para>
+      </maml:description>
+      <command:verb>Remove</command:verb>
+      <command:noun>uRADMonitorModuleSettings</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Remove-uRADMonitorModuleSettings cmdlet removes the uRADMonitor folder and its files
+This cmdlet also has the option to remove sensitive uRADMonitor variables as well
+
+By default configuration files are stored in the following location and will be removed:
+    $env:USERPROFILE\Celerium.uRADMonitor</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Remove-uRADMonitorModuleSettings</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>ConfigPath</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>AndVariables</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>WhatIf</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Confirm</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>AndVariables</maml:name>
+        <maml:description>
+          <maml:para>Define if sensitive uRADMonitor variables should be removed as well</maml:para>
+          <maml:para>By default the variables are not removed</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>ConfigPath</maml:name>
+        <maml:description>
+          <maml:para>Define the location of the uRADMonitor configuration folder</maml:para>
+          <maml:para>By default the configuration folder is located at:
+    $env:USERPROFILE\Celerium.uRADMonitor</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="cf" required="false" variableLength="false" globbing="false">
+        <maml:name>Confirm</maml:name>
+        <maml:description>
+          <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="wi" required="false" variableLength="false" globbing="false">
+        <maml:name>WhatIf</maml:name>
+        <maml:description>
+          <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Remove-uRADMonitorModuleSettings
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Checks to see if the default configuration folder exists and removes it if it does</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The default location of the uRADMonitor configuration folder is:
+    $env:USERPROFILE\Celerium.uRADMonitor</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Remove-uRADMonitorModuleSettings -ConfigPath C:\Celerium.uRADMonitor -AndVariables
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Checks to see if the defined configuration folder exists and removes it if it does
+If sensitive uRADMonitor variables exist then they are removed as well</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The location of the uRADMonitor configuration folder in this example is:
+    C:\Celerium.uRADMonitor</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Internal/Remove-uRADMonitorModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Internal/Remove-uRADMonitorModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Test-uRADMonitorAPIKey</command:name>
+      <maml:description>
+        <maml:para>Test the uRADMonitor user ID &amp; user key</maml:para>
+      </maml:description>
+      <command:verb>Test</command:verb>
+      <command:noun>uRADMonitorAPIKey</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Test-uRADMonitorAPIKey cmdlet tests the base URI &amp; credentials that
+are defined by the Add-uRADMonitorBaseURI &amp; Add-uRADMonitorAPIKey cmdlets
+
+Helpful when needing to validate general functionality or when using
+RMM deployment tools
+
+The test makes a single GET request to the /devices endpoint
+
+uRADMonitor reports bad credentials with a 200 status code &amp; the message {"error":"Authentication failed"},
+in that case the StatusCode that is returned is 401</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Test-uRADMonitorAPIKey</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>BaseURI</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>BaseURI</maml:name>
+        <maml:description>
+          <maml:para>Define the base URI for the uRADMonitor API connection</maml:para>
+          <maml:para>By default the value used is the one defined by the
+Add-uRADMonitorBaseURI function</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Test-uRADMonitorAPIKey
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Tests the base URI &amp; credentials that are defined by the
+Add-uRADMonitorBaseURI &amp; Add-uRADMonitorAPIKey cmdlets</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Test-uRADMonitorAPIKey -BaseURI https://data2.uradmonitor.com/api/v1
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Tests the credentials that were defined by the Add-uRADMonitorAPIKey cmdlet
+against the redundant uRADMonitor server</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The full test uri in this example is:
+    https://data2.uradmonitor.com/api/v1/devices</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Internal/Test-uRADMonitorAPIKey.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.uRADMonitor/site/Internal/Test-uRADMonitorAPIKey.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+</helpItems>
