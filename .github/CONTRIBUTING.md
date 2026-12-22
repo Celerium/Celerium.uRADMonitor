@@ -26,7 +26,7 @@ From the root of the repository run the following before opening a pull request:
 
 ```powershell
 ./build/Install-Prerequisites.ps1
-./build/New-PublicFunctions.ps1
+./build/Update-ModuleManifestExports.ps1
 ./build/Invoke-PesterTests.ps1 -Version 1.1.0 -BuildTarget notBuilt
 ```
 

@@ -219,6 +219,7 @@ The module is built from the files in this repository with the scripts in the [b
 |---------------------------------|----------------------------------------------------------------------------------------------------------------------|
 |Install-Prerequisites.ps1        |Installs (the latest stable) ModuleBuilder, Pester, Microsoft.PowerShell.PlatyPS, & PSScriptAnalyzer                  |
 |Update-ModuleManifestExports.ps1 |Syncs the `NestedModules`, `FunctionsToExport`, & `AliasesToExport` of the manifest with the files (`-Check` for CI)  |
+|New-Command.ps1                  |Scaffolds a new public or private function with its help & manifest entries                                           |
 |Invoke-ModuleBuild.ps1           |Syncs the manifest exports, then builds the module into `build/Celerium.uRADMonitor/<version>` (one .psd1 & one .psm1)|
 |Invoke-PesterTests.ps1           |Runs the Pester tests against the source or built module                                                              |
 |Invoke-HelpContent.ps1           |Regenerates the GitHub pages documentation (`docs/site`) & the external help (`docs/en-US`) with PlatyPS v1           |

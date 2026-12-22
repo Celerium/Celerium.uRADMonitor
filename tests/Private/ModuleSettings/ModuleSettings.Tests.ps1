@@ -248,6 +248,32 @@ Describe "Testing the [ $BuildTarget ] version of [ $ModuleName ] with [ $Pester
             $ConfigFile | Should -Exist
         }
 
+        It "Does not remove the folder or call the variable removal functions with -WhatIf & -AndVariables" {
+            $WhatIfPath = Join-Path -Path $TestDrive -ChildPath 'WhatIfSettings'
+            New-Item -Path $WhatIfPath -ItemType Directory -Force > $null
+            Mock Remove-uRADMonitorAPIKey -ModuleName $ModuleName { }
+            Mock Remove-uRADMonitorBaseURI -ModuleName $ModuleName { }
+
+            Remove-uRADMonitorModuleSettings -ConfigPath $WhatIfPath -AndVariables -WhatIf *> $null
+
+            $WhatIfPath | Should -Exist
+            Should -Invoke Remove-uRADMonitorAPIKey -ModuleName $ModuleName -Times 0 -Exactly
+            Should -Invoke Remove-uRADMonitorBaseURI -ModuleName $ModuleName -Times 0 -Exactly
+        }
+
+        It "Removes the folder & calls the variable removal functions with -AndVariables" {
+            $RemovePath = Join-Path -Path $TestDrive -ChildPath 'RemoveSettings'
+            New-Item -Path $RemovePath -ItemType Directory -Force > $null
+            Mock Remove-uRADMonitorAPIKey -ModuleName $ModuleName { }
+            Mock Remove-uRADMonitorBaseURI -ModuleName $ModuleName { }
+
+            Remove-uRADMonitorModuleSettings -ConfigPath $RemovePath -AndVariables | Out-Null
+
+            $RemovePath | Should -Not -Exist
+            Should -Invoke Remove-uRADMonitorAPIKey -ModuleName $ModuleName -Times 1 -Exactly
+            Should -Invoke Remove-uRADMonitorBaseURI -ModuleName $ModuleName -Times 1 -Exactly
+        }
+
         It "Also removes the variables with -AndVariables" {
             Remove-uRADMonitorModuleSettings -ConfigPath $ConfigPath -AndVariables | Out-Null
 

@@ -61,14 +61,20 @@ function Remove-uRADMonitorModuleSettings {
 
         if (Test-Path -Path $ConfigPath) {
 
-            Remove-Item -Path $ConfigPath -Recurse -Force -WhatIf:$WhatIfPreference
+            if ($PSCmdlet.ShouldProcess($ConfigPath, 'Remove the Celerium.uRADMonitor configuration folder')) {
 
-            if ($AndVariables) {
-                Remove-uRADMonitorAPIKey
-                Remove-uRADMonitorBaseURI
-            }
+                try {
+                    Remove-Item -Path $ConfigPath -Recurse -Force -ErrorAction Stop
+                }
+                catch {
+                    Write-Error "The Celerium.uRADMonitor configuration folder could not be removed from [ $ConfigPath ]: $($_.Exception.Message)"
+                    return
+                }
 
-            if ($WhatIfPreference -eq $false) {
+                if ($AndVariables) {
+                    Remove-uRADMonitorAPIKey
+                    Remove-uRADMonitorBaseURI
+                }
 
                 if (-not (Test-Path -Path $ConfigPath)) {
                     Write-Output "The Celerium.uRADMonitor configuration folder has been removed successfully from [ $ConfigPath ]"
