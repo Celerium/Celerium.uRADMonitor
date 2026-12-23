@@ -22,13 +22,14 @@ Makes an API request to uRADMonitor
 
 ```
 Invoke-uRADMonitorRequest -ResourceURI <string> [-Method <string>] [-Data <Object>]
- [-TimeoutSec <int>]
+ [-TimeoutSec <int>] [<CommonParameters>]
 ```
 
 ### Local
 
 ```
 Invoke-uRADMonitorRequest -LocalUri <string> [-Method <string>] [-Data <Object>] [-TimeoutSec <int>]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

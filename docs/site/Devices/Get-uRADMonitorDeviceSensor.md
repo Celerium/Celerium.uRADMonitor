@@ -21,7 +21,7 @@ Gets the sensors of a uRADMonitor unit
 ### __AllParameterSets
 
 ```
-Get-uRADMonitorDeviceSensor [-DeviceId] <string> [-Raw]
+Get-uRADMonitorDeviceSensor [-DeviceId] <string> [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

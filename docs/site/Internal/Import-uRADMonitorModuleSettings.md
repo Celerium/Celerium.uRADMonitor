@@ -22,6 +22,7 @@ Imports the uRADMonitor BaseURI & API configuration information to the current s
 
 ```
 Import-uRADMonitorModuleSettings [[-ConfigPath] <string>] [[-ConfigFile] <string>]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

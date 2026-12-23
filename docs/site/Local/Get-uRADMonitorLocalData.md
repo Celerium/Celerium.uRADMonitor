@@ -21,7 +21,7 @@ Gets the local data of a uRADMonitor unit
 ### __AllParameterSets
 
 ```
-Get-uRADMonitorLocalData [-IPAddress] <string[]> [[-TimeoutSec] <int>] [-Raw]
+Get-uRADMonitorLocalData [-IPAddress] <string[]> [[-TimeoutSec] <int>] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

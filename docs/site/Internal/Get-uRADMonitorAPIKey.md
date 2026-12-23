@@ -21,7 +21,7 @@ Gets the uRADMonitor user key or user ID
 ### Index (Default)
 
 ```
-Get-uRADMonitorAPIKey [-AsPlainText] [-UserId]
+Get-uRADMonitorAPIKey [-AsPlainText] [-UserId] [<CommonParameters>]
 ```
 
 ## ALIASES

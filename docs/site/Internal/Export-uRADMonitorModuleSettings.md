@@ -22,6 +22,7 @@ Exports the uRADMonitor BaseURI & API configuration information to file
 
 ```
 Export-uRADMonitorModuleSettings [[-ConfigPath] <string>] [[-ConfigFile] <string>]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

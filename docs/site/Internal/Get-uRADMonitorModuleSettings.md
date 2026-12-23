@@ -22,6 +22,7 @@ Gets the saved uRADMonitor configuration settings
 
 ```
 Get-uRADMonitorModuleSettings [[-ConfigPath] <string>] [[-ConfigFile] <string>] [-OpenConfigFile]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

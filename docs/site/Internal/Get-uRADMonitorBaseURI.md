@@ -21,7 +21,7 @@ Shows the uRADMonitor base URI
 ### Index (Default)
 
 ```
-Get-uRADMonitorBaseURI
+Get-uRADMonitorBaseURI [<CommonParameters>]
 ```
 
 ## ALIASES

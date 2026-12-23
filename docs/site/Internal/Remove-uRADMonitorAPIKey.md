@@ -21,7 +21,7 @@ Removes the user ID & user key from the global variables
 ### Destroy (Default)
 
 ```
-Remove-uRADMonitorAPIKey [-WhatIf] [-Confirm]
+Remove-uRADMonitorAPIKey [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -22,6 +22,7 @@ Removes the stored uRADMonitor configuration folder
 
 ```
 Remove-uRADMonitorModuleSettings [[-ConfigPath] <string>] [-AndVariables] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

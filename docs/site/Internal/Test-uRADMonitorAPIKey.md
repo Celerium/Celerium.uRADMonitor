@@ -21,7 +21,7 @@ Test the uRADMonitor user ID & user key
 ### Test (Default)
 
 ```
-Test-uRADMonitorAPIKey [[-BaseURI] <string>]
+Test-uRADMonitorAPIKey [[-BaseURI] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES

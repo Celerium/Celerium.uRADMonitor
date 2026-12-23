@@ -21,7 +21,7 @@ Gets the uRADMonitor units of the user
 ### __AllParameterSets
 
 ```
-Get-uRADMonitorDevice [[-DeviceId] <string[]>] [-Raw]
+Get-uRADMonitorDevice [[-DeviceId] <string[]>] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

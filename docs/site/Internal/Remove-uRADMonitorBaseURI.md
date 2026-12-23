@@ -21,7 +21,7 @@ Removes the uRADMonitor base URI global variable
 ### Destroy (Default)
 
 ```
-Remove-uRADMonitorBaseURI [-WhatIf] [-Confirm]
+Remove-uRADMonitorBaseURI [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

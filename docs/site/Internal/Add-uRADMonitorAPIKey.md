@@ -21,13 +21,13 @@ Sets your user ID & user key used to authenticate API calls
 ### AsPlainText (Default)
 
 ```
-Add-uRADMonitorAPIKey -UserId <string> [-ApiKey <string>]
+Add-uRADMonitorAPIKey -UserId <string> [-ApiKey <string>] [<CommonParameters>]
 ```
 
 ### AsSecureString
 
 ```
-Add-uRADMonitorAPIKey -UserId <string> -ApiKeySecureString <securestring>
+Add-uRADMonitorAPIKey -UserId <string> -ApiKeySecureString <securestring> [<CommonParameters>]
 ```
 
 ## ALIASES

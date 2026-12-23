@@ -22,14 +22,14 @@ Gets the measurements of a uRADMonitor unit
 
 ```
 Get-uRADMonitorDeviceData [-DeviceId] <string> [[-Sensor] <string>] -StartInterval <int>
- [-StopInterval <int>] [-Raw]
+ [-StopInterval <int>] [-Raw] [<CommonParameters>]
 ```
 
 ### DateRange
 
 ```
 Get-uRADMonitorDeviceData [-DeviceId] <string> [[-Sensor] <string>] -StartTime <datetime>
- [-EndTime <datetime>] [-Raw]
+ [-EndTime <datetime>] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

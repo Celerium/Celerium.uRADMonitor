@@ -21,7 +21,7 @@ Sets the base URI for the uRADMonitor API connection
 ### CustomUri (Default)
 
 ```
-Add-uRADMonitorBaseURI [[-BaseURI] <string>]
+Add-uRADMonitorBaseURI [[-BaseURI] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES
